@@ -23,7 +23,6 @@ class EmployeeRequestCard extends StatelessWidget {
   });
 
   @override
-  @override
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent, // Ensures the Card's background remains visible
@@ -89,14 +88,33 @@ class EmployeeRequestCard extends StatelessWidget {
     return CircleAvatar(
       radius: 24,
       backgroundColor: CupertinoColors.systemGrey4,
-      backgroundImage: icon != null && icon!.isNotEmpty
-          ? NetworkImage(icon!)
-          : null, // Load from URL if available
-      child: icon == null || icon!.isEmpty
-          ? Icon(Icons.person, size: 24, color: CupertinoColors.black) // Fallback icon
-          : null,
+      child: ClipOval(
+        child: icon != null && icon!.isNotEmpty
+            ? Stack(
+          children: [
+            _buildShimmerCircle(),
+            Image.network(
+              icon!,
+              fit: BoxFit.cover,
+              width: 48,
+              height: 48,
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) return child;
+                return _buildShimmerCircle();
+              },
+              errorBuilder: (context, error, stackTrace) => Icon(
+                Icons.person,
+                size: 24,
+                color: CupertinoColors.black,
+              ),
+            ),
+          ],
+        )
+            : Icon(Icons.person, size: 24, color: CupertinoColors.black),
+      ),
     );
   }
+
 
   Widget _buildInfoColumn() {
     return Column(
