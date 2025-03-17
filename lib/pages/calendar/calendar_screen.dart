@@ -8,6 +8,7 @@ import 'package:training_flutter/widgets/EmployeeRequestCard.dart';
 import 'package:training_flutter/widgets/filterButton.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../widgets/CustomDialog.dart';
 import '../../widgets/GradientButton.dart';
 
 class CalendarScreen extends StatelessWidget {
@@ -90,7 +91,7 @@ class _CalendarScreenContent extends StatelessWidget {
             child: GradientButton(
               text: "Add Employee",
               onPressed: () {
-                print("Add Employee Clicked!");
+                _showCustomDialog(context);
               },
             ),
           ),
@@ -98,4 +99,13 @@ class _CalendarScreenContent extends StatelessWidget {
       ),
     );
   }
+  void _showCustomDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialog();
+      },
+    );
+  }
+
 }
