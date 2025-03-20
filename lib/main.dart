@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:training_flutter/injection_container.dart';
 import 'package:training_flutter/l10n/app_localizations.dart';
 import 'package:training_flutter/pages/calendar/calendar_screen.dart';
+import 'package:training_flutter/screens/balanceScreen.dart';
 
 import 'blocs/mainScreen/main_screen_bloc.dart';
 import 'blocs/mainScreen/main_screen_event.dart';
@@ -71,6 +72,8 @@ class MainScreen extends StatelessWidget {
           create: (context) => CounterBloc(),
           child: const CalendarScreen(),
         );
+      case 1:
+        return BalanceScreen();
       default:
         return const Center(child: Text("Other screen"));
     }
