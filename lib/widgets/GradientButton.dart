@@ -11,7 +11,7 @@ class GradientButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.width = double.infinity,
-    this.height = 60,
+    this.height = 45,
   });
 
   @override
