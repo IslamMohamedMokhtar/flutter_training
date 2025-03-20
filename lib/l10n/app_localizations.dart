@@ -110,6 +110,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Setting'**
   String get settingTitle;
+
+  /// No description provided for @bottomSheetEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get bottomSheetEditTitle;
+
+  /// No description provided for @bottomSheetDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get bottomSheetDeleteTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

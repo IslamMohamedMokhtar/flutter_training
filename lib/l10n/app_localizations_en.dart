@@ -16,4 +16,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingTitle => 'Setting';
+
+  @override
+  String get bottomSheetEditTitle => 'Edit';
+
+  @override
+  String get bottomSheetDeleteTitle => 'Delete';
 }

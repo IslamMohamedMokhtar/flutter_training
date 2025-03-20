@@ -4,6 +4,7 @@ import 'package:training_flutter/blocs/calendarScreen/calendar_screen_bloc.dart'
 import 'package:training_flutter/blocs/calendarScreen/calendar_screen_event.dart';
 import 'package:training_flutter/blocs/calendarScreen/calendar_screen_state.dart';
 import 'package:training_flutter/l10n/app_localizations.dart';
+import 'package:training_flutter/widgets/BottomSheetCell.dart';
 import 'package:training_flutter/widgets/EmployeeRequestCard.dart';
 import 'package:training_flutter/widgets/filterButton.dart';
 import 'package:get_it/get_it.dart';
@@ -23,7 +24,11 @@ class CalendarScreen extends StatelessWidget {
     }
 
     return BlocProvider(
-      create: (context) => GetIt.instance<CalendarScreenBloc>()..add(CalendarGetRequestEvent(day: "3/11/2025")), // Initialize the BLoC
+      create:
+          (context) =>
+              GetIt.instance<CalendarScreenBloc>()..add(
+                CalendarGetRequestEvent(day: "3/11/2025"),
+              ), // Initialize the BLoC
       child: _CalendarScreenContent(appLocalizations: appLocalizations),
     );
   }
@@ -56,9 +61,7 @@ class _CalendarScreenContent extends StatelessWidget {
                     itemCount: 5,
                     itemBuilder: (context, index) {
                       return ListTile(
-                        title: EmployeeRequestCard(
-                         isLoading: true,
-                        ),
+                        title: EmployeeRequestCard(isLoading: true),
                       );
                     },
                   );
@@ -74,9 +77,13 @@ class _CalendarScreenContent extends StatelessWidget {
                           title: item.title,
                           location: item.location,
                           policyName: item.policyName,
-                          icon: "https://core2.day-off.app/Dayoff-v2/${item.profilePicture}?w=500&h=500",
+                          icon:
+                              "https://core2.day-off.app/Dayoff-v2/${item.profilePicture}?w=500&h=500",
                           emailCallback: () {},
                           phoneCallback: () {},
+                          cellClicked: () {
+                            _showBottomSheet(context);
+                          },
                         ),
                       );
                     },
@@ -99,6 +106,7 @@ class _CalendarScreenContent extends StatelessWidget {
       ),
     );
   }
+
   void _showCustomDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -108,4 +116,25 @@ class _CalendarScreenContent extends StatelessWidget {
     );
   }
 
+  void _showBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (context) {
+        return Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(5),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BottomSheetCell(title: appLocalizations.bottomSheetEditTitle, iconData: Icons.edit, callback: () {}),
+              BottomSheetCell(title: appLocalizations.bottomSheetDeleteTitle, iconData: Icons.delete, callback: () {})
+            ],
+          ),
+        );
+      },
+    );
+  }
 }

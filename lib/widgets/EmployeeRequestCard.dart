@@ -9,6 +9,7 @@ class EmployeeRequestCard extends StatelessWidget {
   final String? icon;
   final VoidCallback? emailCallback;
   final VoidCallback? phoneCallback;
+  final VoidCallback? cellClicked;
   final bool isLoading;
 
   const EmployeeRequestCard({
@@ -19,6 +20,7 @@ class EmployeeRequestCard extends StatelessWidget {
     this.icon,
     this.emailCallback,
     this.phoneCallback,
+    this.cellClicked,
     this.isLoading = false,
   });
 
@@ -28,7 +30,7 @@ class EmployeeRequestCard extends StatelessWidget {
       color: Colors.transparent, // Ensures the Card's background remains visible
       borderRadius: BorderRadius.circular(12), // Ensures ripple follows shape
       child: InkWell(
-        onTap: () {},
+        onTap: cellClicked,
         borderRadius: BorderRadius.circular(12), // Ripple effect matches card shape
         splashColor: Colors.blue.withOpacity(0.2), // Customize ripple color
         child: Card(

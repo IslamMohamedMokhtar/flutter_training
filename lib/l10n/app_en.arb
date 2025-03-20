@@ -2,5 +2,7 @@
   "@@locale": "en",
   "calendarTitle": "Calendar",
   "balanceTitle": "Balance",
-  "settingTitle": "Setting"
+  "settingTitle": "Setting",
+  "bottomSheetEditTitle": "Edit",
+  "bottomSheetDeleteTitle": "Delete"
 }
