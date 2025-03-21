@@ -3,12 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:training_flutter/injection_container.dart';
 import 'package:training_flutter/l10n/app_localizations.dart';
 import 'package:training_flutter/pages/calendar/calendar_screen.dart';
-import 'package:training_flutter/screens/balanceScreen.dart';
+import 'package:training_flutter/pages/balance/balance_page.dart';
+import 'package:training_flutter/pages/setting/setting_page.dart';
 
 import 'blocs/mainScreen/main_screen_bloc.dart';
 import 'blocs/mainScreen/main_screen_event.dart';
 import 'blocs/mainScreen/main_screen_state.dart';
-import 'blocs/counter/counter_bloc.dart';
 import 'widgets/BottomNavBar.dart';
 import 'model/NavItem.dart';
 
@@ -68,12 +68,11 @@ class MainScreen extends StatelessWidget {
   Widget _getScreen(int index) {
     switch (index) {
       case 0:
-        return BlocProvider(
-          create: (context) => CounterBloc(),
-          child: const CalendarScreen(),
-        );
+        return CalendarScreen();
       case 1:
         return BalanceScreen();
+      case 2:
+        return SettingPage();
       default:
         return const Center(child: Text("Other screen"));
     }

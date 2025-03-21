@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:dio/dio.dart';
 import 'package:training_flutter/blocs/calendarScreen/calendar_screen_bloc.dart';
+import 'package:training_flutter/blocs/settingScreen/settingScreenBloc.dart';
 import 'package:training_flutter/converter/employeeRequestConverter/EmployeeRequestConverter.dart';
 import 'package:training_flutter/data/repository/leaveRequest/LeaveRequestRepository.dart';
 import 'package:training_flutter/data/repository/leaveRequest/LeaveRequestRepositoryImpl.dart';
@@ -48,4 +49,5 @@ void setupLocator() {
   sl.registerFactory(
         () => CalendarScreenBloc(leaveRequestUseCase: sl<LeaveRequestUseCase>()),
   );
+  sl.registerLazySingleton(() => SettingScreenBloc());
 }
