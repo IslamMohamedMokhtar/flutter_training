@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:training_flutter/widgets/circular_icon.dart';
+import 'package:training_flutter/widgets/shimmer_circle.dart';
 
 class EmployeeRequestCard extends StatelessWidget {
   final String? title;
@@ -87,34 +89,7 @@ class EmployeeRequestCard extends StatelessWidget {
   }
 
   Widget _buildIcon() {
-    return CircleAvatar(
-      radius: 24,
-      backgroundColor: CupertinoColors.systemGrey4,
-      child: ClipOval(
-        child: icon != null && icon!.isNotEmpty
-            ? Stack(
-          children: [
-            _buildShimmerCircle(),
-            Image.network(
-              icon!,
-              fit: BoxFit.cover,
-              width: 48,
-              height: 48,
-              loadingBuilder: (context, child, loadingProgress) {
-                if (loadingProgress == null) return child;
-                return _buildShimmerCircle();
-              },
-              errorBuilder: (context, error, stackTrace) => Icon(
-                Icons.person,
-                size: 24,
-                color: CupertinoColors.black,
-              ),
-            ),
-          ],
-        )
-            : Icon(Icons.person, size: 24, color: CupertinoColors.black),
-      ),
-    );
+    return CircularIcon(icon: icon);
   }
 
 
@@ -181,14 +156,7 @@ class EmployeeRequestCard extends StatelessWidget {
 
   /// ✅ Shimmer effect for action buttons
   Widget _buildShimmerCircle() {
-    return Shimmer.fromColors(
-      baseColor: Colors.grey[300]!,
-      highlightColor: Colors.grey[100]!,
-      child: CircleAvatar(
-        backgroundColor: Colors.grey[300]!,
-        radius: 24,
-      ),
-    );
+    return ShimmerCircle();
   }
 
   /// ✅ Info row with icon and text
