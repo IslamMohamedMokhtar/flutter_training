@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:training_flutter/blocs/balance_page/balance_page_bloc.dart';
 import 'package:training_flutter/blocs/calendarScreen/calendar_screen_bloc.dart';
 import 'package:training_flutter/blocs/settingScreen/settingScreenBloc.dart';
 import 'package:training_flutter/converter/employeeRequestConverter/EmployeeRequestConverter.dart';
@@ -62,5 +63,9 @@ Future<void> setupLocator() async {
   // Register SharedPreferencesHelper
   sl.registerLazySingleton<SharedPreferencesHelper>(
         () => SharedPreferencesHelper(sharedPreferences),
+  );
+
+  sl.registerFactory(
+        () => BalancePageBloc(),
   );
 }
