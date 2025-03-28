@@ -59,7 +59,7 @@ class _HeaderSection extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(right: 20),
-            child: CircularIcon(
+            child: CircularIconOnline(
               hasBorder: true,
               borderColor: Colors.red,
               icon: "https://media.licdn.com/dms/image/v2/C4D0BAQF_hAa7JjKfHg/company-logo_200_200/company-logo_200_200/0/1630562128211/enozom_software_logo?e=2147483647&v=beta&t=R9t2z1mm380Z8C7BT0BC3J4JrdKYnUmdc-tQHZGD9zE",

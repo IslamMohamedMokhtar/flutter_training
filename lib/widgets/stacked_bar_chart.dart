@@ -17,7 +17,6 @@ class StorageBarChart extends StatelessWidget {
         ),
         SizedBox(height: 8),
 
-        // Stacked Horizontal Bar using Row
         Container(
           height: 28,
           decoration: BoxDecoration(

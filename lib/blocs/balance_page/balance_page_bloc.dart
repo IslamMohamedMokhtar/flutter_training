@@ -5,7 +5,7 @@ import 'package:training_flutter/blocs/balance_page/balance_page_state.dart';
 import 'package:training_flutter/model/chart_data.dart';
 
 class BalancePageBloc extends Bloc<BalancePageEvent, BalancePageState> {
-  BalancePageBloc() : super(const InitBalancePage(chartData: [])) {
+  BalancePageBloc() : super(const InitBalancePageState(chartData: [])) {
     on<BalancePageEvent>((event, emit) {
       List<ChartData> chartList = [
         ChartData("Documents", 20, Colors.red),
@@ -15,7 +15,8 @@ class BalancePageBloc extends Bloc<BalancePageEvent, BalancePageState> {
         ChartData("Archives", 13, Colors.indigo),
         ChartData("Others", 10, Colors.deepPurple),
       ];
-      emit(InitBalancePage(chartData: chartList));
+      // emit(InitBalancePageState(chartData: chartList));
+      emit(EmptyState());
     });
   }
 }

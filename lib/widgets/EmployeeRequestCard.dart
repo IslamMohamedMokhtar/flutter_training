@@ -34,7 +34,7 @@ class EmployeeRequestCard extends StatelessWidget {
       child: InkWell(
         onTap: cellClicked,
         borderRadius: BorderRadius.circular(12), // Ripple effect matches card shape
-        splashColor: Colors.blue.withOpacity(0.2), // Customize ripple color
+        splashColor: Colors.blue.withAlpha(51), // Customize ripple color
         child: Card(
           color: CupertinoColors.white,
           shadowColor: CupertinoColors.inactiveGray,
@@ -89,7 +89,7 @@ class EmployeeRequestCard extends StatelessWidget {
   }
 
   Widget _buildIcon() {
-    return CircularIcon(icon: icon);
+    return CircularIconOnline(icon: icon);
   }
 
 

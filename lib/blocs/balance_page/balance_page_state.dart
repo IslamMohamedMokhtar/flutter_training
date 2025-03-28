@@ -8,9 +8,12 @@ abstract class BalancePageState extends Equatable {
   List<Object> get props => [];
 }
 
-class InitBalancePage extends BalancePageState{
+class InitBalancePageState extends BalancePageState{
   final List<ChartData> chartData;
-  const InitBalancePage({required this.chartData});
+  const InitBalancePageState({required this.chartData});
   @override
   List<Object> get props => [chartData];
+}
+class EmptyState extends BalancePageState{
+  const EmptyState();
 }
