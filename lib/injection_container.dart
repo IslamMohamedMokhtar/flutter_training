@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:training_flutter/blocs/balance_page/balance_page_bloc.dart';
 import 'package:training_flutter/blocs/calendarScreen/calendar_screen_bloc.dart';
+import 'package:training_flutter/blocs/manage_storage/manage_storage_bloc.dart';
 import 'package:training_flutter/blocs/settingScreen/settingScreenBloc.dart';
 import 'package:training_flutter/converter/employeeRequestConverter/EmployeeRequestConverter.dart';
 import 'package:training_flutter/data/repository/leaveRequest/LeaveRequestRepository.dart';
@@ -67,5 +68,8 @@ Future<void> setupLocator() async {
 
   sl.registerFactory(
         () => BalancePageBloc(),
+  );
+  sl.registerFactory(
+        () => ManageStorageBloc(),
   );
 }
