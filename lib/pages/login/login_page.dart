@@ -3,13 +3,27 @@ import 'package:flutter/material.dart';
 import '../../widgets/CustomTextView.dart';
 import '../../widgets/Dropdown.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  // Track the state of password visibility
+  bool _isPasswordObscured = true;
+  bool _isConfirmPasswordObscured = true;
+
+  // Reuse controller if needed
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     final List<String> listOfCountries = ["Egypt", "UAE", "USA"];
     final List<String> listOfTimeZone = ["Egypt", "UAE", "USA"];
+
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(icon: Icon(Icons.close), onPressed: () {}),
@@ -22,42 +36,62 @@ class LoginPage extends StatelessWidget {
               controller: TextEditingController(),
               labelText: "Company Name",
               hint: "Enter your Company name",
-              onChange: (value) {
-                print(value);
-              },
+              onChange: print,
             ),
             _constructLabeledTextView(
               controller: TextEditingController(),
               labelText: "HR Name",
               hint: "HR Name",
-              onChange: (value) {
-                print(value);
-              },
+              onChange: print,
             ),
             _constructLabeledTextView(
               controller: TextEditingController(),
               labelText: "Email",
               hint: "Enter email",
-              onChange: (value) {
-                print(value);
-              },
+              onChange: print,
             ),
             _constructLabeledDropDown(
-              labelText: "country",
+              labelText: "Country",
               listOfItems: listOfCountries,
               selectedItem: listOfCountries.first,
               hint: "Select country",
-              onChanged: (value) {
-
-              },
+              onChanged: (value) {},
             ),
             _constructLabeledDropDown(
-              labelText: "select time zone",
+              labelText: "Select time zone",
               listOfItems: listOfTimeZone,
               selectedItem: listOfTimeZone.first,
               hint: "(UTC+02:00) CAIRO",
-              onChanged: (value) {
-
+              onChanged: (value) {},
+            ),
+            _constructLabeledTextView(
+              controller: _passwordController,
+              labelText: "Password",
+              hint: "Enter password",
+              onChange: print,
+              isObscuredText: _isPasswordObscured,
+              suffixIcon: Icon(
+                _isPasswordObscured ? Icons.visibility_off : Icons.visibility,
+              ),
+              suffixIconOnPressed: () {
+                setState(() {
+                  _isPasswordObscured = !_isPasswordObscured;
+                });
+              },
+            ),
+            _constructLabeledTextView(
+              controller: _confirmPasswordController,
+              labelText: "Confirm password",
+              hint: "Confirm password",
+              onChange: print,
+              isObscuredText: _isConfirmPasswordObscured,
+              suffixIcon: Icon(
+                _isConfirmPasswordObscured ? Icons.visibility_off : Icons.visibility,
+              ),
+              suffixIconOnPressed: () {
+                setState(() {
+                  _isConfirmPasswordObscured = !_isConfirmPasswordObscured;
+                });
               },
             ),
           ],
@@ -71,6 +105,9 @@ class LoginPage extends StatelessWidget {
     required String hint,
     required TextEditingController controller,
     ValueChanged<String>? onChange,
+    Widget? suffixIcon,
+    bool isObscuredText = false,
+    VoidCallback? suffixIconOnPressed,
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -91,6 +128,9 @@ class LoginPage extends StatelessWidget {
             maxLines: 2,
             controller: controller,
             onChanged: onChange,
+            isObscuredText: isObscuredText,
+            suffixIcon: suffixIcon,
+            suffixIconOnPressed: suffixIconOnPressed,
           ),
         ],
       ),
