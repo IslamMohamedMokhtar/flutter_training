@@ -7,12 +7,12 @@ class SharedPreferencesHelper {
 
   // Save token
   Future<void> saveToken(String token) async {
-    await _prefs.setString("auth_token", token);
+    await _setValue("auth_token", token);
   }
 
   // Get token
   String? getToken() {
-    return _prefs.getString("auth_token");
+    return _getValue("auth_token");
   }
 
   // Remove token
@@ -21,12 +21,12 @@ class SharedPreferencesHelper {
   }
 
   // Generic method to store a value
-  Future<void> setValue(String key, String value) async {
+  Future<void> _setValue(String key, String value) async {
     await _prefs.setString(key, value);
   }
 
   // Generic method to retrieve a value
-  String? getValue(String key) {
+  String? _getValue(String key) {
     return _prefs.getString(key);
   }
 

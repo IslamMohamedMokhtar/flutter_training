@@ -24,12 +24,13 @@ class MyApp extends StatelessWidget {
     return BlocProvider(
       create: (context) => MainScreenBloc(),
       child: MaterialApp(
-        theme: AppThemes.lightTheme, // Light theme
+        theme: AppThemes.lightTheme,
         darkTheme: AppThemes.darkTheme,
+        themeMode: ThemeMode.system,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
-        home: sharedPrefsHelper.getToken() != null ? const DashboardPage() : const LoginPage(),
+        home: (sharedPrefsHelper.getToken() != null && sharedPrefsHelper.getToken()!.isNotEmpty) ? const DashboardPage() : const LoginPage(),
       ),
     );
   }
