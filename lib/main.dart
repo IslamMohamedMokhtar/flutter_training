@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:training_flutter/injection_container.dart';
 import 'package:training_flutter/l10n/app_localizations.dart';
 import 'package:training_flutter/pages/dashboard/dashboard_page.dart';
-import 'package:training_flutter/pages/login/login_page.dart';
+import 'package:training_flutter/pages/signUp/login_page.dart';
 import 'package:training_flutter/theme.dart';
 import 'package:training_flutter/utils/share_preferences_helper.dart';
 import 'blocs/mainScreen/main_screen_bloc.dart';
@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
-        home: (sharedPrefsHelper.getToken() != null && sharedPrefsHelper.getToken()!.isNotEmpty) ? const DashboardPage() : const LoginPage(),
+        home: (sharedPrefsHelper.getToken() != null && sharedPrefsHelper.getToken()!.isNotEmpty) ? const DashboardPage() : const SignUpPage(),
       ),
     );
   }
