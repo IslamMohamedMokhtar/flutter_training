@@ -156,7 +156,7 @@ class EmployeeRequestCard extends StatelessWidget {
 
   /// ✅ Shimmer effect for action buttons
   Widget _buildShimmerCircle() {
-    return ShimmerCircle();
+    return ShimmerCircle(size: 48);
   }
 
   /// ✅ Info row with icon and text

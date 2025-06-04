@@ -7,6 +7,7 @@ import 'package:training_flutter/pages/login/login_page.dart';
 import '../../widgets/CustomTextView.dart';
 import '../../widgets/Dropdown.dart';
 import '../../widgets/GradientButton.dart';
+import '../../widgets/ProfilePictureWithCamera.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -51,8 +52,9 @@ class _SignUpPageState extends State<SignUpPage> {
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    ProfilePictureWithCamera(),
                     _constructLabeledTextView(
                       controller: TextEditingController(),
                       labelText: "Company Name",
