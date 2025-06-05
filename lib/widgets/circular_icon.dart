@@ -6,6 +6,7 @@ abstract class CircularIcon extends StatelessWidget {
   final Color backGroundColor;
   final Color borderColor;
   final double borderWidth;
+  final double size;
   final bool hasBorder;
 
   const CircularIcon({
@@ -13,6 +14,7 @@ abstract class CircularIcon extends StatelessWidget {
     this.backGroundColor = CupertinoColors.systemGrey4,
     this.borderColor = Colors.grey,
     this.borderWidth = 2.0,
+    this.size = 48,
     this.hasBorder = false,
   });
 }
@@ -27,6 +29,7 @@ class CircularIconOnline extends CircularIcon {
     super.borderColor,
     super.borderWidth,
     super.hasBorder,
+    super.size,
   });
 
   @override
@@ -39,20 +42,19 @@ class CircularIconOnline extends CircularIcon {
             icon != null && icon!.isNotEmpty
                 ? Stack(
                   children: [
-                    ShimmerCircle(),
                     Image.network(
                       icon!,
                       fit: BoxFit.cover,
-                      width: 48,
-                      height: 48,
+                      width: size,
+                      height: size,
                       loadingBuilder: (context, child, loadingProgress) {
                         if (loadingProgress == null) return child;
-                        return ShimmerCircle();
+                        return ShimmerCircle(size: size);
                       },
                       errorBuilder:
-                          (context, error, stackTrace) => const Icon(
+                          (context, error, stackTrace) => Icon(
                             Icons.person,
-                            size: 24,
+                            size: size,
                             color: CupertinoColors.black,
                           ),
                     ),
@@ -93,6 +95,7 @@ class CircularIconOffline extends CircularIcon {
     super.borderColor,
     super.borderWidth,
     super.hasBorder,
+    super.size,
   });
 
   @override
@@ -105,12 +108,7 @@ class CircularIconOffline extends CircularIcon {
             shape: BoxShape.circle,
           ),
           padding: EdgeInsets.all(10), // Adjust as needed
-          child: Center(
-            child: Icon(
-              Icons.ac_unit,
-              color: Colors.orange,
-            ),
-          ),
+          child: Center(child: Icon(Icons.ac_unit, color: Colors.orange)),
         ),
       ),
     );
@@ -127,5 +125,4 @@ class CircularIconOffline extends CircularIcon {
     }
     return avatar;
   }
-
 }
