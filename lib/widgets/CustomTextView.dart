@@ -16,6 +16,7 @@ class CustomTextView extends StatefulWidget {
   final Widget? suffixIcon;
   final Widget? prefixIcon;
   final VoidCallback? suffixIconOnPressed;
+  final VoidCallback? onFocusLost;
 
   const CustomTextView({
     super.key,
@@ -37,6 +38,7 @@ class CustomTextView extends StatefulWidget {
     this.suffixIcon,
     this.prefixIcon,
     this.suffixIconOnPressed,
+    this.onFocusLost,
   });
 
   @override
@@ -44,12 +46,29 @@ class CustomTextView extends StatefulWidget {
 }
 
 class _CustomTextViewState extends State<CustomTextView> {
+  final _focusNode = FocusNode();
+  @override
+  void initState() {
+    super.initState();
+    print('aga');
+    _focusNode.addListener(() {
+      if (!_focusNode.hasFocus) {
+        widget.onFocusLost?.call();
+      }
+    });
+  }
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: widget.controller,
       maxLines: widget.isObscuredText ? 1 : widget.maxLines ?? 1,
       minLines: 1,
+      focusNode: _focusNode,
       onChanged: widget.onChanged,
       obscureText: widget.isObscuredText,
       textAlignVertical: TextAlignVertical.center,

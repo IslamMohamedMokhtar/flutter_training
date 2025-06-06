@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:training_flutter/injection_container.dart';
 import 'package:training_flutter/l10n/app_localizations.dart';
 import 'package:training_flutter/pages/dashboard/dashboard_page.dart';
-import 'package:training_flutter/pages/signUp/login_page.dart';
+import 'package:training_flutter/pages/signUp/signup_page.dart';
 import 'package:training_flutter/theme.dart';
 import 'package:training_flutter/utils/share_preferences_helper.dart';
 import 'blocs/mainScreen/main_screen_bloc.dart';

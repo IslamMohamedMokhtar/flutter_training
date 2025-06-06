@@ -1,10 +1,168 @@
-import 'package:flutter/cupertino.dart';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../../model/UserModel.dart';
+import '../../widgets/CustomTextView.dart';
+import '../../widgets/GradientButton.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
   @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final userModel = UserModel("", "");
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  bool _isPasswordNotValid = false;
+  bool _isEmailNotValid = false;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Text("data");
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () {
+            if (Navigator.canPop(context)) {
+              Navigator.pop(context);
+            } else {
+              if (Platform.isAndroid) {
+                SystemNavigator.pop();
+              } else if (Platform.isIOS) {
+                exit(0);
+              }
+            }
+          },
+        ),
+      ),
+      body: SafeArea(
+        child: Container(
+          width: double.infinity,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Image(
+                image: AssetImage("assets/images/dayOffIcon.png"),
+                height: 48,
+                width: 48,
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                "Login to your account",
+                style: TextStyle(
+                  color: Color(0xFF333333),
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 16),
+              _constructLabeledTextView(
+                labelText: "Username",
+                hint: "john@company.com or +201012345678",
+                controller: _emailController,
+                onChange: (value) {
+                  setState(() {
+                    if (_isEmailNotValid) {
+                      _isEmailNotValid = value.length < 8;
+                    }
+                    userModel.email = value;
+                  });
+                },
+                onFocusLost: () {
+                  setState(() {
+                    _isEmailNotValid = userModel.email.length < 8;
+                  });
+                },
+                isError: _isEmailNotValid,
+              ),
+              const SizedBox(height: 16),
+              _constructLabeledTextView(
+                labelText: "New password",
+                hint: "Enter password",
+                controller: _passwordController,
+                onChange: (value) {
+                  setState(() {
+                    if (_isPasswordNotValid) {
+                      _isPasswordNotValid = value.length < 8;
+                    }
+                    userModel.password = value;
+                  });
+                },
+                onFocusLost: () {
+                  setState(() {
+                    _isPasswordNotValid = userModel.password.length < 8;
+                  });
+                },
+                isError: _isPasswordNotValid,
+              ),
+              const SizedBox(height: 25),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: GradientButton(text: "Login", onPressed: () {}),
+              ),
+              const SizedBox(height: 16),
+              InkWell(
+                onTap: () {
+                  print('Text clicked!');
+                },
+                child: const Text(
+                  "Forgot password?",
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF333333),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _constructLabeledTextView({
+    required String labelText,
+    required String hint,
+    required TextEditingController controller,
+    required ValueChanged<String> onChange,
+    required VoidCallback onFocusLost,
+    required bool isError,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            labelText,
+            style: const TextStyle(fontSize: 20, color: Color(0xFF333333)),
+          ),
+          const SizedBox(height: 8),
+          CustomTextView(
+            placeHolder: hint,
+            borderColor: const Color(0xFFDDDDDD),
+            hintColor: const Color(0x9F555555),
+            textColor: const Color(0xFF555555),
+            borderThickness: 1,
+            maxLines: 2,
+            controller: controller,
+            onChanged: onChange,
+            onFocusLost: onFocusLost,
+          ),
+          if (isError) const Text("error", style: TextStyle(color: Colors.red)),
+        ],
+      ),
+    );
   }
 }
