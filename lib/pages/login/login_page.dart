@@ -119,7 +119,20 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 25),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: GradientButton(text: "Login", onPressed: () {}),
+                      child:
+                          state.stateData.isLoading
+                              ? const CircularProgressIndicator()
+                              : GradientButton(
+                                text: "Login",
+                                onPressed: () {
+                                  context.read<LoginBloc>().add(
+                                    LoginButtonPressed(
+                                      email: userModel.email,
+                                      password: userModel.password,
+                                    ),
+                                  );
+                                },
+                              ),
                     ),
                     const SizedBox(height: 16),
                     InkWell(
