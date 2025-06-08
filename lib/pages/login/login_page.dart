@@ -20,7 +20,6 @@ class _LoginPageState extends State<LoginPage> {
   final userModel = UserModel("", "");
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _isPasswordNotValid = false;
 
   @override
   void dispose() {
@@ -53,102 +52,108 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
             body: SafeArea(
-              child: Container(
-                width: double.infinity,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const Image(
-                      image: AssetImage("assets/images/dayOffIcon.png"),
-                      height: 48,
-                      width: 48,
-                    ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      "Login to your account",
-                      style: TextStyle(
-                        color: Color(0xFF333333),
-                        fontSize: 18,
-                        fontWeight: FontWeight.w500,
+              child: SingleChildScrollView(
+                child: Container(
+                  width: double.infinity,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const Image(
+                        image: AssetImage("assets/images/dayOffIcon.png"),
+                        height: 48,
+                        width: 48,
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    _constructLabeledTextView(
-                      labelText: "Username",
-                      hint: "john@company.com or +201012345678",
-                      controller: _emailController,
-                      onChange: (value) {
-                        setState(() {
+                      const SizedBox(height: 16),
+                      const Text(
+                        "Login to your account",
+                        style: TextStyle(
+                          color: Color(0xFF333333),
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      _constructLabeledTextView(
+                        labelText: "Username",
+                        hint: "john@company.com or +201012345678",
+                        controller: _emailController,
+                        onChange: (value) {
                           if (!state.stateData.emailValid) {
                             context.read<LoginBloc>().add(
                               ValidateEmail(userModel.email),
                             );
                           }
-                          userModel.email = value;
-                        });
-                      },
-                      onFocusLost: () {
-                        context.read<LoginBloc>().add(
-                          ValidateEmail(userModel.email),
-                        );
-                      },
-                      isError: !state.stateData.emailValid,
-                    ),
-                    const SizedBox(height: 16),
-                    _constructLabeledTextView(
-                      labelText: "New password",
-                      hint: "Enter password",
-                      controller: _passwordController,
-                      onChange: (value) {
-                        setState(() {
-                          if (_isPasswordNotValid) {
+                          setState(() {
+                            userModel.email = value;
+                          });
+                        },
+                        onFocusLost: () {
+                          context.read<LoginBloc>().add(
+                            ValidateEmail(userModel.email),
+                          );
+                        },
+                        errorMessage:
+                            !state.stateData.emailValid ? "error" : null,
+                      ),
+                      const SizedBox(height: 16),
+                      _constructLabeledTextView(
+                        labelText: "New password",
+                        hint: "Enter password",
+                        controller: _passwordController,
+                        onChange: (value) {
+                          if (!state.stateData.passwordValid) {
                             context.read<LoginBloc>().add(
                               ValidatePassword(userModel.password),
                             );
                           }
-                          userModel.password = value;
-                        });
-                      },
-                      onFocusLost: () {
-                        context.read<LoginBloc>().add(
-                          ValidatePassword(userModel.password),
-                        );
-                      },
-                      isError: state.stateData.passwordValid,
-                    ),
-                    const SizedBox(height: 25),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child:
-                          state.stateData.isLoading
-                              ? const CircularProgressIndicator()
-                              : GradientButton(
-                                text: "Login",
-                                onPressed: () {
-                                  context.read<LoginBloc>().add(
-                                    LoginButtonPressed(
-                                      email: userModel.email,
-                                      password: userModel.password,
-                                    ),
-                                  );
-                                },
-                              ),
-                    ),
-                    const SizedBox(height: 16),
-                    InkWell(
-                      onTap: () {
-                        print('Text clicked!');
-                      },
-                      child: const Text(
-                        "Forgot password?",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Color(0xFF333333),
-                          fontWeight: FontWeight.w600,
+                          setState(() {
+                            userModel.password = value;
+                          });
+                        },
+                        onFocusLost: () {
+                          context.read<LoginBloc>().add(
+                            ValidatePassword(userModel.password),
+                          );
+                        },
+                        errorMessage:
+                            !state.stateData.passwordValid ? "error" : null,
+                      ),
+                      const SizedBox(height: 25),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child:
+                            state.stateData.isLoading
+                                ? const CircularProgressIndicator(
+                                  color: Color(0xFFFF5E5E),
+                                )
+                                : GradientButton(
+                                  text: "Login",
+                                  onPressed: () {
+                                    context.read<LoginBloc>().add(
+                                      LoginButtonPressed(
+                                        email: userModel.email,
+                                        password: userModel.password,
+                                      ),
+                                    );
+                                  },
+                                ),
+                      ),
+                      const SizedBox(height: 16),
+                      InkWell(
+                        onTap: () {
+                          print('Text clicked!');
+                        },
+                        child: const Text(
+                          "Forgot password?",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Color(0xFF333333),
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -164,7 +169,7 @@ class _LoginPageState extends State<LoginPage> {
     required TextEditingController controller,
     required ValueChanged<String> onChange,
     required VoidCallback onFocusLost,
-    required bool isError,
+    required String? errorMessage,
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -186,8 +191,8 @@ class _LoginPageState extends State<LoginPage> {
             controller: controller,
             onChanged: onChange,
             onFocusLost: onFocusLost,
+            errorMessage: errorMessage,
           ),
-          if (isError) const Text("error", style: TextStyle(color: Colors.red)),
         ],
       ),
     );

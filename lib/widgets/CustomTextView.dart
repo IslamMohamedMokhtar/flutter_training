@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class CustomTextView extends StatefulWidget {
   final String placeHolder;
+  final String? errorMessage;
   final Color borderColor;
   final double borderThickness;
   final double borderRadius;
@@ -39,6 +40,7 @@ class CustomTextView extends StatefulWidget {
     this.prefixIcon,
     this.suffixIconOnPressed,
     this.onFocusLost,
+    this.errorMessage,
   });
 
   @override
@@ -74,6 +76,7 @@ class _CustomTextViewState extends State<CustomTextView> {
       textAlignVertical: TextAlignVertical.center,
       style: TextStyle(color: widget.textColor, fontSize: widget.textSize),
       decoration: InputDecoration(
+        errorText: widget.errorMessage,
         prefixIcon: widget.prefixIcon,
         suffixIcon: _buildSuffixIcon(),
         hintText: widget.placeHolder,
