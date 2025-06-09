@@ -3,15 +3,21 @@ import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:training_flutter/blocs/balance_page/balance_page_bloc.dart';
 import 'package:training_flutter/blocs/calendarScreen/calendar_screen_bloc.dart';
+import 'package:training_flutter/blocs/login_scren/login_bloc.dart';
 import 'package:training_flutter/blocs/manage_storage/manage_storage_bloc.dart';
 import 'package:training_flutter/blocs/settingScreen/settingScreenBloc.dart';
 import 'package:training_flutter/converter/employeeRequestConverter/EmployeeRequestConverter.dart';
 import 'package:training_flutter/data/repository/leaveRequest/LeaveRequestRepository.dart';
 import 'package:training_flutter/data/repository/leaveRequest/LeaveRequestRepositoryImpl.dart';
+import 'package:training_flutter/data/repository/login/login_repository.dart';
+import 'package:training_flutter/data/repository/login/login_repository_impl.dart';
 import 'package:training_flutter/data/useCase/leaveRequest/LeaveRequestUseCase.dart';
 import 'package:training_flutter/data/useCase/leaveRequest/LeaveRequestUseCaseImpl.dart';
 import 'package:training_flutter/service/DioService.dart';
 import 'package:training_flutter/utils/share_preferences_helper.dart';
+
+import 'data/useCase/Login/login_use_case.dart';
+import 'data/useCase/Login/login_use_case_impl.dart';
 
 final sl = GetIt.instance; // Service Locator
 
@@ -31,12 +37,22 @@ Future<void> setupLocator() async {
     ),
   );
 
+  // ✅ Fix: Make this function async & await shared preferences before registering
+  final sharedPreferences = await SharedPreferences.getInstance();
+
+  // Register SharedPreferences
+  sl.registerLazySingleton<SharedPreferences>(() => sharedPreferences);
+
+  // Register SharedPreferencesHelper
+  sl.registerLazySingleton<SharedPreferencesHelper>(
+        () => SharedPreferencesHelper(sharedPreferences),
+  );
   // Register API Service (DioService) and inject the Dio instance
   sl.registerLazySingleton<DioService>(() => DioService(sl<Dio>()));
 
   // Register Repository
   sl.registerLazySingleton<LeaveRequestRepository>(
-        () => LeaveRequestRepositoryImpl(sl<DioService>()),
+        () => LeaveRequestRepositoryImpl(sl<DioService>(), sl<SharedPreferencesHelper>()),
   );
 
   // Register Converter
@@ -48,6 +64,12 @@ Future<void> setupLocator() async {
   sl.registerLazySingleton<LeaveRequestUseCase>(
         () => LeaveRequestUseCaseImpl(sl<LeaveRequestRepository>(), sl<EmployeeRequestConverter>()),
   );
+  sl.registerLazySingleton<LoginRepository>(
+        () => LoginRepositoryImpl(sl<DioService>()),
+  );
+  sl.registerLazySingleton<LoginUseCase>(
+        () => LoginUseCaseImpl(sl<LoginRepository>()),
+  );
 
   // Register BLoC
   sl.registerFactory(
@@ -55,15 +77,9 @@ Future<void> setupLocator() async {
   );
   sl.registerLazySingleton(() => SettingScreenBloc());
 
-  // ✅ Fix: Make this function async & await shared preferences before registering
-  final sharedPreferences = await SharedPreferences.getInstance();
 
-  // Register SharedPreferences
-  sl.registerLazySingleton<SharedPreferences>(() => sharedPreferences);
-
-  // Register SharedPreferencesHelper
-  sl.registerLazySingleton<SharedPreferencesHelper>(
-        () => SharedPreferencesHelper(sharedPreferences),
+  sl.registerFactory(
+        () => LoginBloc(sl<LoginUseCase>(), sl<SharedPreferencesHelper>()),
   );
 
   sl.registerFactory(

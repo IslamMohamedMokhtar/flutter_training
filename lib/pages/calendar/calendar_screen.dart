@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:training_flutter/blocs/calendarScreen/calendar_screen_bloc.dart';
 import 'package:training_flutter/blocs/calendarScreen/calendar_screen_event.dart';
 import 'package:training_flutter/blocs/calendarScreen/calendar_screen_state.dart';
@@ -27,11 +28,16 @@ class CalendarScreen extends StatelessWidget {
       create:
           (context) =>
               GetIt.instance<CalendarScreenBloc>()..add(
-                CalendarGetRequestEvent(day: "3/11/2025"),
+                CalendarGetRequestEvent(day: getTodayFormatted()),
               ), // Initialize the BLoC
       child: _CalendarScreenContent(appLocalizations: appLocalizations),
     );
   }
+}
+String getTodayFormatted() {
+  final now = DateTime.now();
+  final formatter = DateFormat('M/d/yyyy');
+  return formatter.format(now);
 }
 
 class _CalendarScreenContent extends StatelessWidget {

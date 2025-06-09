@@ -4,15 +4,17 @@ import 'package:training_flutter/data/datasources/models/EmployeeRequest/LeaveRe
 import 'package:training_flutter/data/datasources/models/EmployeeRequest/LeaveRequestPerDayResponse.dart';
 import 'package:training_flutter/data/repository/leaveRequest/LeaveRequestRepository.dart';
 import 'package:training_flutter/service/DioService.dart';
+import 'package:training_flutter/utils/share_preferences_helper.dart';
 
 class LeaveRequestRepositoryImpl implements LeaveRequestRepository {
   final DioService _dioService;
+  final SharedPreferencesHelper _sharedPreferencesHelper;
 
-  LeaveRequestRepositoryImpl(this._dioService);
+  LeaveRequestRepositoryImpl(this._dioService, this._sharedPreferencesHelper);
 
   @override
   Future<List<AcceptedRequests>?> getLeaveRequests(LeaveRequestPerDayRequest request) async {
-    _dioService.setToken("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJSb2xlSWQiOiIxIiwiVXNlcklkIjoiMTUwMTQwIiwiQ29tcGFueUlkIjoiMzYyNjIiLCJFbXBsb3llZUlkIjoiMTU1NzAyIiwibmJmIjoxNzM4MzY1OTMwLCJleHAiOjE3NDM1NDk5MzAsImlzcyI6ImVub3pvbSIsImF1ZCI6ImVub3pvbSJ9.CnZidMfNJlbuTRRIMPWP-RRIfLj4CURlKkWoH-SyTRc");
+    _dioService.setToken(_sharedPreferencesHelper.getToken()??"");
     final leaveRequestResponse = await _dioService.post<LeaveRequestPerDayResponse>(
       "Companies/GetCalendarEvents",
       request.toJson(),
