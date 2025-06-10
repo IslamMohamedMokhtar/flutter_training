@@ -10,39 +10,63 @@ import 'login_state.dart';
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
   final LoginUseCase _leaveRequestUseCase;
   final SharedPreferencesHelper _sharedPreferencesHelper;
-  LoginBloc(this._leaveRequestUseCase, this._sharedPreferencesHelper) : super(LoginState(LoginStateData(emailValid: true, passwordValid: true, isLoading: false))) {
-    on<ValidateEmail>((event, emit) {
-      bool isValid = event.email.length > 8;
-      emit(state.copy(stateData: state.stateData.copy(emailValid: isValid)));
-    });
 
-    on<ValidatePassword>((event, emit) {
-      bool isValid = true;
-      emit(state.copy(stateData: state.stateData.copy(passwordValid: isValid)));
-    });
+  LoginBloc(this._leaveRequestUseCase, this._sharedPreferencesHelper)
+    : super(
+        LoginState(
+          LoginStateData(
+            emailValid: true,
+            passwordValid: true,
+            isLoading: false,
+          ),
+        ),
+      ) {
+    on<ValidateEmail>((event, emit) => _validateEmail(event, emit));
 
-    on<LoginButtonPressed>((event, emit) async {
-      final isEmailValid = event.email.length > 8;
-      final isPasswordValid = true;
+    on<ValidatePassword>((event, emit) => _validatePassword(emit));
 
-      emit(state.copy(stateData: state.stateData.copy(
-        emailValid: isEmailValid,
-        passwordValid: isPasswordValid,
-        isLoading: true,
-      )));
+    on<LoginButtonPressed>((event, emit) => _login(event, emit));
+  }
 
-      if (isEmailValid && isPasswordValid) {
-        final token = await _leaveRequestUseCase.login(LoginRequest(email: event.email, password: event.password));
-        if (token != null) {
-          _sharedPreferencesHelper.saveToken(token);
-          emit(state.copy(stateData: state.stateData.copy(isLoading: false)));
-          AppRouter.router.go(AppRouter.dashboardPath);
-        }
-        else  emit(state.copy(stateData: state.stateData.copy(isLoading: false)));
-      } else {
+  void _validateEmail(ValidateEmail event, Emitter<LoginState> emit) {
+    bool isValid = event.email.length > 8;
+    emit(state.copy(stateData: state.stateData.copy(emailValid: isValid)));
+  }
+
+  Future<void> _login(
+    LoginButtonPressed event,
+    Emitter<LoginState> emit,
+  ) async {
+    final isEmailValid = event.email.length > 8;
+    final isPasswordValid = true;
+
+    emit(
+      state.copy(
+        stateData: state.stateData.copy(
+          emailValid: isEmailValid,
+          passwordValid: isPasswordValid,
+          isLoading: true,
+        ),
+      ),
+    );
+
+    if (isEmailValid && isPasswordValid) {
+      final token = await _leaveRequestUseCase.login(
+        LoginRequest(email: event.email, password: event.password),
+      );
+      if (token != null) {
+        _sharedPreferencesHelper.saveToken(token);
         emit(state.copy(stateData: state.stateData.copy(isLoading: false)));
-      }
-    });
+        AppRouter.router.go(AppRouter.dashboardPath);
+      } else
+        emit(state.copy(stateData: state.stateData.copy(isLoading: false)));
+    } else {
+      emit(state.copy(stateData: state.stateData.copy(isLoading: false)));
+    }
+  }
 
+  void _validatePassword(Emitter<LoginState> emit) {
+    bool isValid = true;
+    emit(state.copy(stateData: state.stateData.copy(passwordValid: isValid)));
   }
 }
