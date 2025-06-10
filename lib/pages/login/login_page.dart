@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:training_flutter/pages/dashboard/dashboard_page.dart';
 import '../../blocs/login_scren/login_bloc.dart';
 import '../../blocs/login_scren/login_event.dart';
 import '../../blocs/login_scren/login_state.dart';
@@ -36,14 +35,6 @@ class _LoginPageState extends State<LoginPage> {
       create: (_) => GetIt.instance<LoginBloc>(),
       child: BlocBuilder<LoginBloc, LoginState>(
         builder: (context, state) {
-          if(state.stateData.isNavigate){
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (context) => const DashboardPage()),
-                  (Route<dynamic> route) => false,
-            );
-
-          }
           return Scaffold(
             appBar: AppBar(
               leading: IconButton(
