@@ -18,6 +18,7 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  bool _isPasswordObscured = true;
   final userModel = UserModel("", "");
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -98,7 +99,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       const SizedBox(height: 16),
                       _constructLabeledTextView(
-                        labelText: "New password",
+                        labelText: "password",
                         hint: "Enter password",
                         controller: _passwordController,
                         onChange: (value) {
@@ -118,6 +119,12 @@ class _LoginPageState extends State<LoginPage> {
                         },
                         errorMessage:
                             !state.stateData.passwordValid ? "error" : null,
+                        isObscuredText: _isPasswordObscured,
+                        suffixIcon: Icon(
+                          _isPasswordObscured
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
                       ),
                       const SizedBox(height: 25),
                       Padding(
@@ -171,6 +178,8 @@ class _LoginPageState extends State<LoginPage> {
     required ValueChanged<String> onChange,
     required VoidCallback onFocusLost,
     required String? errorMessage,
+    bool isObscuredText = false,
+    Widget? suffixIcon,
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -193,6 +202,8 @@ class _LoginPageState extends State<LoginPage> {
             onChanged: onChange,
             onFocusLost: onFocusLost,
             errorMessage: errorMessage,
+            suffixIcon: suffixIcon,
+            isObscuredText: isObscuredText,
           ),
         ],
       ),
