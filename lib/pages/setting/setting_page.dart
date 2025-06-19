@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:get_it/get_it.dart';
 import 'package:training_flutter/blocs/settingScreen/settingScreenBloc.dart';
 import 'package:training_flutter/blocs/settingScreen/settingScreenEvent.dart';
@@ -8,6 +9,9 @@ import 'package:training_flutter/model/setting/setting_cell_data.dart';
 import 'package:training_flutter/model/setting/setting_cell_title_data.dart';
 import 'package:training_flutter/widgets/circular_icon.dart';
 import 'package:training_flutter/widgets/pro_badge.dart';
+
+import '../../model/slidable_view_data.dart';
+import '../../widgets/slidable_widget.dart';
 
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});
@@ -100,22 +104,33 @@ class _SettingsList extends StatelessWidget {
 
   const _SettingsList({required this.settings});
 
+
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: settings.length,
-      itemBuilder: (context, index) {
-        final item = settings[index];
+    final listOfAction = [
+      SlidableViewData(onAction: () {}, title: "Edit", color: Colors.blue, iconData: Icons.edit),
+      SlidableViewData(onAction: () {}, title: "Delete", color: Colors.red, iconData: Icons.delete),
+    ];
+    return SlidableAutoCloseBehavior(
+      child: ListView.builder(
+        itemCount: settings.length,
+        itemBuilder: (context, index) {
+          final item = settings[index];
 
-        if (item is SettingCellTitleData) {
-          return _TitleItem(title: item.title);
-        } else if (item is SettingCellData) {
-          return _SettingItem(item: item);
-        }
+          if (item is SettingCellTitleData) {
+            return _TitleItem(title: item.title);
+          } else if (item is SettingCellData) {
+            return SlidableWidget(
+              actions: listOfAction,
+              view: _SettingItem(item: item),
+            );
+          }
 
-        return const SizedBox.shrink();
-      },
+          return const SizedBox.shrink();
+        },
+      ),
     );
+
   }
 }
 
