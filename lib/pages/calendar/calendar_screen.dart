@@ -9,7 +9,7 @@ import 'package:training_flutter/widgets/BottomSheetCell.dart';
 import 'package:training_flutter/widgets/EmployeeRequestCard.dart';
 import 'package:training_flutter/widgets/filterButton.dart';
 import 'package:get_it/get_it.dart';
-
+import 'package:training_flutter/utils/app_router.dart';
 import '../../widgets/CustomDialog.dart';
 import '../../widgets/GradientButton.dart';
 
@@ -27,13 +27,15 @@ class CalendarScreen extends StatelessWidget {
     return BlocProvider(
       create:
           (context) =>
-              GetIt.instance<CalendarScreenBloc>()..add(
-                CalendarGetRequestEvent(day: getTodayFormatted()),
-              ), // Initialize the BLoC
+      GetIt.instance<CalendarScreenBloc>()
+        ..add(
+          CalendarGetRequestEvent(day: getTodayFormatted()),
+        ), // Initialize the BLoC
       child: _CalendarScreenContent(appLocalizations: appLocalizations),
     );
   }
 }
+
 String getTodayFormatted() {
   final now = DateTime.now();
   final formatter = DateFormat('M/d/yyyy');
@@ -57,6 +59,9 @@ class _CalendarScreenContent extends StatelessWidget {
               title: "title",
               icon: Icons.filter_list,
               width: double.infinity,
+              onPressed: () {
+                _showCustomDialog(context);
+              },
             ),
           ),
           Expanded(
@@ -84,7 +89,8 @@ class _CalendarScreenContent extends StatelessWidget {
                           location: item.location,
                           policyName: item.policyName,
                           icon:
-                              "https://core2.day-off.app/Dayoff-v2/${item.profilePicture}?w=500&h=500",
+                          "https://core2.day-off.app/Dayoff-v2/${item
+                              .profilePicture}?w=500&h=500",
                           emailCallback: () {},
                           phoneCallback: () {},
                           cellClicked: () {
@@ -102,9 +108,9 @@ class _CalendarScreenContent extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: GradientButton(
-              text: "Add Employee",
+              text: "Request day off",
               onPressed: () {
-                _showCustomDialog(context);
+                AppRouter.router.push(AppRouter.leaveRequestPath);
               },
             ),
           ),
@@ -135,8 +141,12 @@ class _CalendarScreenContent extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              BottomSheetCell(title: appLocalizations.bottomSheetEditTitle, iconData: Icons.edit, callback: () {}),
-              BottomSheetCell(title: appLocalizations.bottomSheetDeleteTitle, iconData: Icons.delete, callback: () {})
+              BottomSheetCell(title: appLocalizations.bottomSheetEditTitle,
+                  iconData: Icons.edit,
+                  callback: () {}),
+              BottomSheetCell(title: appLocalizations.bottomSheetDeleteTitle,
+                  iconData: Icons.delete,
+                  callback: () {})
             ],
           ),
         );

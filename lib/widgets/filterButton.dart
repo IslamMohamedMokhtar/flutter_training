@@ -6,6 +6,7 @@ class FilterButton extends StatelessWidget {
   final double width;
   final Color borderColor;
   final Color textColor;
+  final Function() onPressed;
   const FilterButton({
     super.key,
     required this.title,
@@ -13,6 +14,7 @@ class FilterButton extends StatelessWidget {
     required this.width,
     this.borderColor = CupertinoColors.inactiveGray,
     this.textColor = CupertinoColors.black,
+    required this.onPressed,
   });
 
   @override
@@ -26,7 +28,7 @@ class FilterButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       child: CupertinoButton(
-        onPressed: () => print('Filter Button Pressed!'),
+        onPressed: onPressed,
         borderRadius: BorderRadius.circular(8),
         color: CupertinoColors.transparent,
         padding: EdgeInsets.zero, // Remove redundant padding

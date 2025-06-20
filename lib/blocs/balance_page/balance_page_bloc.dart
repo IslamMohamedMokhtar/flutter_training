@@ -15,8 +15,8 @@ class BalancePageBloc extends Bloc<BalancePageEvent, BalancePageState> {
         ChartData("Archives", 13, Colors.indigo),
         ChartData("Others", 10, Colors.deepPurple),
       ];
-      // emit(InitBalancePageState(chartData: chartList));
-      emit(EmptyState());
+      emit(InitBalancePageState(chartData: chartList));
+      // emit(EmptyState());
     });
   }
 }
