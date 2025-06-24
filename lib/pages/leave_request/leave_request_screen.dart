@@ -63,10 +63,11 @@ class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
               ],
             ),
             const SizedBox(height: 16),
-            // Leave type dropdown
+            const Text("Leave Type"),
+            const SizedBox(height: 16),
             Container(
               width: double.infinity, // ensures full width of parent
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
               decoration: BoxDecoration(
                 border: Border.all(color: Colors.grey.shade300),
                 borderRadius: BorderRadius.circular(8),
@@ -75,32 +76,32 @@ class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
                 value: leaveType,
                 isExpanded: true,
                 underline: const SizedBox(),
-                items: leaveTypeList.map((item) {
-                  return DropdownMenuItem<String>(
-                    value: item,
-                    child: Text(item),
-                  );
-                }).toList(),
+                items:
+                    leaveTypeList.map((item) {
+                      return DropdownMenuItem<String>(
+                        value: item,
+                        child: Text(item),
+                      );
+                    }).toList(),
                 selectedItemBuilder: (BuildContext context) {
                   return leaveTypeList.map((item) {
-                      return Row(
-                        children: [
-                          Text(item),
-                          const SizedBox(width: 8),
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                const TextSpan(
-                                  text: '2',
-                                  style: TextStyle(fontWeight: FontWeight.bold),
-                                ),
-                                const TextSpan(text: '/14 Days/year'),
-                              ],
-                            ),
+                    return Row(
+                      children: [
+                        Text(item),
+                        const SizedBox(width: 8),
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              const TextSpan(
+                                text: '2',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              const TextSpan(text: '/14 Days/year'),
+                            ],
                           ),
-                        ],
-                      );
-
+                        ),
+                      ],
+                    );
                   }).toList();
                 },
                 onChanged: (String? newValue) {
@@ -108,20 +109,42 @@ class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
                     leaveType = newValue!;
                   });
                 },
-              )
-              ,
+              ),
             ),
             const SizedBox(height: 16),
             // Date pickers
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Left Column for Leave Type and Start Date
                 Expanded(
-                  child: _buildDateField('Start', startDate, () => _selectDate(context, true)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text("Leave Type"),
+                      const SizedBox(height: 16),
+                      _buildDateField(
+                        startDate,
+                        () => _selectDate(context, true),
+                      ),
+                    ],
+                  ),
                 ),
+
                 const SizedBox(width: 16),
                 Expanded(
-                  child: _buildDateField('End', endDate, () => _selectDate(context, false)),
-                ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text("End"),
+                      const SizedBox(height: 16),
+                      _buildDateField(
+                        endDate,
+                            () => _selectDate(context, false),
+                      ),
+                    ],
+                  ),
+                )
               ],
             ),
             const SizedBox(height: 16),
@@ -135,7 +158,10 @@ class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
                 ),
                 child: const Text(
                   'Comp off request is for 1 day',
-                  style: TextStyle(color: Colors.red, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                    color: Colors.red,
+                    fontWeight: FontWeight.w500,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -162,9 +188,9 @@ class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
             GradientButton(
               text: "Request day off",
               onPressed: () {
-                AppRouter.router.push(AppRouter.leaveRequestPath);
+                AppRouter.router.pop();
               },
-            )
+            ),
           ],
         ),
       ),
@@ -183,7 +209,9 @@ class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
         child: Container(
           height: 48,
           decoration: BoxDecoration(
-            border: Border.all(color: isSelected ? Colors.pink : Colors.grey.shade300),
+            border: Border.all(
+              color: isSelected ? Colors.pink : Colors.grey.shade300,
+            ),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -204,7 +232,7 @@ class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
     );
   }
 
-  Widget _buildDateField(String label, DateTime? date, VoidCallback onTap) {
+  Widget _buildDateField(DateTime? date, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -217,7 +245,9 @@ class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
           children: [
             Expanded(
               child: Text(
-                date == null ? 'DD,MM,YYYY' : '${date.day.toString().padLeft(2, '0')},${date.month.toString().padLeft(2, '0')},${date.year}',
+                date == null
+                    ? 'DD,MM,YYYY'
+                    : '${date.day.toString().padLeft(2, '0')},${date.month.toString().padLeft(2, '0')},${date.year}',
                 style: const TextStyle(fontSize: 14),
               ),
             ),
@@ -227,4 +257,4 @@ class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
       ),
     );
   }
-} 
+}
