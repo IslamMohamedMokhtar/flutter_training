@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:training_flutter/widgets/shimmer_circle.dart';
@@ -82,15 +84,16 @@ class CircularIconOnline extends CircularIcon {
     return avatar;
   }
 }
-
 class CircularIconOffline extends CircularIcon {
   final IconData? icon;
   final Color iconColor;
+  final File? imageFile;
 
   const CircularIconOffline({
     super.key,
     this.icon,
     this.iconColor = CupertinoColors.black,
+    this.imageFile,
     super.backGroundColor,
     super.borderColor,
     super.borderWidth,
@@ -100,17 +103,33 @@ class CircularIconOffline extends CircularIcon {
 
   @override
   Widget build(BuildContext context) {
-    Widget avatar = IntrinsicWidth(
-      child: IntrinsicHeight(
-        child: Container(
-          decoration: BoxDecoration(
-            color: backGroundColor,
-            shape: BoxShape.circle,
-          ),
-          padding: EdgeInsets.all(10), // Adjust as needed
-          child: Center(child: Icon(Icons.ac_unit, color: Colors.orange)),
+    Widget content;
+
+    if (imageFile != null) {
+      content = ClipOval(
+        child: Image.file(
+          imageFile!,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
         ),
+      );
+    } else {
+      content = Icon(
+        icon ?? Icons.ac_unit,
+        color: iconColor,
+        size: size * 0.6,
+      );
+    }
+
+    Widget avatar = Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: backGroundColor,
+        shape: BoxShape.circle,
       ),
+      child: Center(child: content),
     );
 
     if (hasBorder) {
@@ -123,6 +142,7 @@ class CircularIconOffline extends CircularIcon {
         child: avatar,
       );
     }
+
     return avatar;
   }
 }

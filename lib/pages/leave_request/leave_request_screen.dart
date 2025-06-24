@@ -13,6 +13,7 @@ class LeaveRequestScreen extends StatefulWidget {
 class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
   int selectedType = 1;
   String leaveType = 'Schedule';
+  List<String> leaveTypeList = ['Schedule', 'WFH'];
   DateTime? startDate;
   DateTime? endDate;
   final TextEditingController reasonController = TextEditingController();
@@ -64,33 +65,51 @@ class _LeaveRequestScreenState extends State<LeaveRequestScreen> {
             const SizedBox(height: 16),
             // Leave type dropdown
             Container(
+              width: double.infinity, // ensures full width of parent
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
                 border: Border.all(color: Colors.grey.shade300),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DropdownButton<String>(
-                    value: leaveType,
-                    underline: const SizedBox(),
-                    items: ['Schedule'].map((String value) {
-                      return DropdownMenuItem<String>(
-                        value: value,
-                        child: Text(value),
+              child: DropdownButton<String>(
+                value: leaveType,
+                isExpanded: true,
+                underline: const SizedBox(),
+                items: leaveTypeList.map((item) {
+                  return DropdownMenuItem<String>(
+                    value: item,
+                    child: Text(item),
+                  );
+                }).toList(),
+                selectedItemBuilder: (BuildContext context) {
+                  return leaveTypeList.map((item) {
+                      return Row(
+                        children: [
+                          Text(item),
+                          const SizedBox(width: 8),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                const TextSpan(
+                                  text: '2',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                const TextSpan(text: '/14 Days/year'),
+                              ],
+                            ),
+                          ),
+                        ],
                       );
-                    }).toList(),
-                    onChanged: (String? newValue) {
-                      setState(() {
-                        leaveType = newValue!;
-                      });
-                    },
-                  ),
-                  const Text('2/14 Days/years', style: TextStyle(fontWeight: FontWeight.bold)),
-                  const Icon(Icons.arrow_drop_down),
-                ],
-              ),
+
+                  }).toList();
+                },
+                onChanged: (String? newValue) {
+                  setState(() {
+                    leaveType = newValue!;
+                  });
+                },
+              )
+              ,
             ),
             const SizedBox(height: 16),
             // Date pickers

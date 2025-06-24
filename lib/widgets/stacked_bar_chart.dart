@@ -32,21 +32,35 @@ class StorageBarChart extends StatelessWidget {
         ),
 
         SizedBox(height: 10),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            double spacing = 8;
+            double minItemWidth = 100;
+            double maxWidth = constraints.maxWidth;
 
-        GridView.builder(
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemCount: chartData.length,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            childAspectRatio: 4,
-          ),
-          itemBuilder: (BuildContext context, int index) {
-            return _buildLegend(chartData[index].color, chartData[index].title);
+            int itemsPerRow = (maxWidth + spacing) ~/ (minItemWidth + spacing);
+            double totalSpacing = spacing * (itemsPerRow - 1);
+            double itemWidth = (maxWidth - totalSpacing) / itemsPerRow;
+
+            return Align(
+              alignment: Alignment.center,
+              child: Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                alignment: WrapAlignment.center,
+                children: chartData.map((data) {
+                  return SizedBox(
+                    width: itemWidth,
+                    child: AspectRatio(
+                      aspectRatio: 4,
+                      child: _buildLegend(data.color, data.title),
+                    ),
+                  );
+                }).toList(),
+              ),
+            );
           },
-        ),
+        )
       ],
     );
   }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'GradientBorder.dart';
 import 'circular_icon.dart';
@@ -7,9 +9,11 @@ class ProfilePictureWithCamera extends StatelessWidget {
   final double borderWidth;
   final double cameraButtonSize;
   final GestureTapCallback? onTap;
+  final File? imageFile;
 
   const ProfilePictureWithCamera({
     super.key,
+    this.imageFile,
     this.size = 150.0,
     this.borderWidth = 4.0,
     this.cameraButtonSize = 40.0,
@@ -19,9 +23,7 @@ class ProfilePictureWithCamera extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        // Handle tap
-      },
+      onTap: onTap,
       child: Container(
         padding: EdgeInsets.all(16),
         child: Stack(
@@ -35,9 +37,8 @@ class ProfilePictureWithCamera extends StatelessWidget {
                 border: Border.all(color: Colors.white, width: borderWidth),
               ),
               child: CircularGradientBorder(
-                child: CircularIconOnline(
-                  icon:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc9APxkj0xClmrU3PpMZglHQkx446nQPG6lA&s",
+                child: CircularIconOffline(
+                  imageFile: imageFile,
                   size: size - 2 * borderWidth,
                 ),
                 gradient: const LinearGradient(

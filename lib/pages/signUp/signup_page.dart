@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:training_flutter/pages/login/login_page.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../widgets/CustomTextView.dart';
 import '../../widgets/Dropdown.dart';
 import '../../widgets/GradientButton.dart';
@@ -20,6 +21,7 @@ class _SignUpPageState extends State<SignUpPage> {
   bool _isPasswordObscured = true;
   bool _isConfirmPasswordObscured = true;
 
+  File? _image;
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
       TextEditingController();
@@ -54,7 +56,14 @@ class _SignUpPageState extends State<SignUpPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    ProfilePictureWithCamera(),
+                    ProfilePictureWithCamera(
+                      onTap: () async {
+                        final ImagePicker picker = ImagePicker();
+                        final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+                        setState(() { _image = image != null ? File(image.path) : null; });
+                      },
+                      imageFile: _image,
+                    ),
                     _constructLabeledTextView(
                       controller: TextEditingController(),
                       labelText: "Company Name",

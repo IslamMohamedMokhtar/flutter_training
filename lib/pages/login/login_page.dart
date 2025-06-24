@@ -117,14 +117,18 @@ class _LoginPageState extends State<LoginPage> {
                             ValidatePassword(userModel.password),
                           );
                         },
-                        errorMessage:
-                            !state.stateData.passwordValid ? "error" : null,
+                        errorMessage: !state.stateData.passwordValid ? "error" : null,
                         isObscuredText: _isPasswordObscured,
                         suffixIcon: Icon(
                           _isPasswordObscured
                               ? Icons.visibility_off
                               : Icons.visibility,
                         ),
+                          suffixIconOnPressed: () {
+                            setState(() {
+                              _isPasswordObscured = !_isPasswordObscured;
+                            });
+                          },
                       ),
                       const SizedBox(height: 25),
                       Padding(
@@ -180,6 +184,7 @@ class _LoginPageState extends State<LoginPage> {
     required String? errorMessage,
     bool isObscuredText = false,
     Widget? suffixIcon,
+    VoidCallback? suffixIconOnPressed
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -204,6 +209,7 @@ class _LoginPageState extends State<LoginPage> {
             errorMessage: errorMessage,
             suffixIcon: suffixIcon,
             isObscuredText: isObscuredText,
+            suffixIconOnPressed: suffixIconOnPressed,
           ),
         ],
       ),
