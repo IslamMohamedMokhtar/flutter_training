@@ -1,54 +1,154 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'AcceptedRequests.g.dart';
+
+@JsonSerializable()
 class AcceptedRequests {
+  @JsonKey(name: 'LeaveTypeColor')
   final String leaveTypeColor;
+
+  @JsonKey(name: 'AllowsNegativeBalance')
   final bool allowsNegativeBalance;
+
+  @JsonKey(name: 'AllowsInfiniteBalance')
   final bool allowsInfiniteBalance;
+
+  @JsonKey(name: 'RequiresDoc')
   final bool requiresDoc;
+
+  @JsonKey(name: 'LeaveRequestID')
   final int leaveRequestID;
+
+  @JsonKey(name: 'LeaveRequestStatusID')
   final int leaveRequestStatusID;
+
+  @JsonKey(name: 'ManagerRejectionReason')
   final String? managerRejectionReason;
+
+  @JsonKey(name: 'EmployeeID')
   final int employeeID;
+
+  @JsonKey(name: 'IsCompOff')
   final bool isCompOff;
+
+  @JsonKey(name: 'NumberOfDays')
   final double numberOfDays;
+
+  @JsonKey(name: 'NumberOfHours')
   final double numberOfHours;
+
+  @JsonKey(name: 'Description')
   final String? description;
+
+  @JsonKey(name: 'FromDate')
   final String fromDate;
+
+  @JsonKey(name: 'ToDate')
   final String toDate;
+
+  @JsonKey(name: 'FromDateFormated')
   final String fromDateFormatted;
+
+  @JsonKey(name: 'ToDateFormated')
   final String toDateFormatted;
+
+  @JsonKey(name: 'Name')
   final String name;
+
+  @JsonKey(name: 'LeaveTypeID')
   final int leaveTypeID;
+
+  @JsonKey(name: 'LeaveTypeName')
   final String leaveTypeName;
+
+  @JsonKey(name: 'ProfilePicture')
   final String? profilePicture;
+
+  @JsonKey(name: 'CreatedAt')
   final String createdAt;
+
+  @JsonKey(name: 'Approver1ID')
   final int? approver1ID;
+
+  @JsonKey(name: 'Approver2ID')
   final int? approver2ID;
+
+  @JsonKey(name: 'ForcedByID')
   final int? forcedByID;
+
+  @JsonKey(name: 'ForcedByName')
   final String? forcedByName;
+
+  @JsonKey(name: 'Approver1Name')
   final String? approver1Name;
+
+  @JsonKey(name: 'Approver2Name')
   final String? approver2Name;
+
+  @JsonKey(name: 'IsHours')
   final bool isHours;
+
+  @JsonKey(name: 'CanDelete')
   final bool canDelete;
+
+  @JsonKey(name: 'CanForce')
   final bool canForce;
+
+  @JsonKey(name: 'CanEdit')
   final bool canEdit;
+
+  @JsonKey(name: 'CanApprove')
   final bool canApprove;
+
+  @JsonKey(name: 'FromHours')
   final String fromHours;
+
+  @JsonKey(name: 'ToHours')
   final String toHours;
+
+  @JsonKey(name: 'DocumentUrl')
   final String? documentUrl;
+
+  @JsonKey(name: 'LeaveRequestStatusName')
   final String? leaveRequestStatusName;
+
+  @JsonKey(name: 'AllowOverridingRules')
   final bool allowOverridingRules;
+
+  @JsonKey(name: 'AllowManageRequests')
   final bool allowManageRequests;
+
+  @JsonKey(name: 'IntervalID')
   final int? intervalID;
+
+  @JsonKey(name: 'Employee')
   final String? employee;
+
+  @JsonKey(name: 'LeaveRequestStatusHistory')
   final List<dynamic> leaveRequestStatusHistory;
+
+  @JsonKey(name: 'IsAutoApproved')
   final bool isAutoApproved;
+
+  @JsonKey(name: 'IsForDeletedEmployee')
   final bool isForDeletedEmployee;
+
+  @JsonKey(name: 'IsStillAvailable')
   final bool isStillAvailable;
+
+  @JsonKey(name: 'RequestedToEdit')
   final bool requestedToEdit;
+
+  @JsonKey(name: 'RequestedToDelete')
   final bool requestedToDelete;
+
+  @JsonKey(name: 'OriginalRequestID')
   final int? originalRequestID;
+
+  @JsonKey(name: 'OriginalRequest')
   final String? originalRequest;
 
-  AcceptedRequests({
+  const AcceptedRequests({
     required this.leaveTypeColor,
     required this.allowsNegativeBalance,
     required this.allowsInfiniteBalance,
@@ -99,111 +199,8 @@ class AcceptedRequests {
     this.originalRequest,
   });
 
-  // Factory method to create an instance from JSON
-  factory AcceptedRequests.fromJson(Map<String, dynamic> json) {
-    return AcceptedRequests(
-      leaveTypeColor: json['LeaveTypeColor'],
-      allowsNegativeBalance: json['AllowsNegativeBalance'],
-      allowsInfiniteBalance: json['AllowsInfiniteBalance'],
-      requiresDoc: json['RequiresDoc'],
-      leaveRequestID: json['LeaveRequestID'],
-      leaveRequestStatusID: json['LeaveRequestStatusID'],
-      managerRejectionReason: json['ManagerRejectionReason'],
-      employeeID: json['EmployeeID'],
-      isCompOff: json['IsCompOff'],
-      numberOfDays: json['NumberOfDays'].toDouble(),
-      numberOfHours: json['NumberOfHours'].toDouble(),
-      description: json['Description'],
-      fromDate: json['FromDate'],
-      toDate: json['ToDate'],
-      fromDateFormatted: json['FromDateFormated'],
-      toDateFormatted: json['ToDateFormated'],
-      name: json['Name'],
-      leaveTypeID: json['LeaveTypeID'],
-      leaveTypeName: json['LeaveTypeName'],
-      profilePicture: json['ProfilePicture'],
-      createdAt: json['CreatedAt'],
-      approver1ID: json['Approver1ID'],
-      approver2ID: json['Approver2ID'],
-      forcedByID: json['ForcedByID'],
-      forcedByName: json['ForcedByName'],
-      approver1Name: json['Approver1Name'],
-      approver2Name: json['Approver2Name'],
-      isHours: json['IsHours'],
-      canDelete: json['CanDelete'],
-      canForce: json['CanForce'],
-      canEdit: json['CanEdit'],
-      canApprove: json['CanApprove'],
-      fromHours: json['FromHours'],
-      toHours: json['ToHours'],
-      documentUrl: json['DocumentUrl'],
-      leaveRequestStatusName: json['LeaveRequestStatusName'],
-      allowOverridingRules: json['AllowOverridingRules'],
-      allowManageRequests: json['AllowManageRequests'],
-      intervalID: json['IntervalID'],
-      employee: json['Employee'],
-      leaveRequestStatusHistory: List<dynamic>.from(json['LeaveRequestStatusHistory'] ?? []),
-      isAutoApproved: json['IsAutoApproved'],
-      isForDeletedEmployee: json['IsForDeletedEmployee'],
-      isStillAvailable: json['IsStillAvailable'],
-      requestedToEdit: json['RequestedToEdit'],
-      requestedToDelete: json['RequestedToDelete'],
-      originalRequestID: json['OriginalRequestID'],
-      originalRequest: json['OriginalRequest'],
-    );
-  }
+  factory AcceptedRequests.fromJson(Map<String, dynamic> json) =>
+      _$AcceptedRequestsFromJson(json);
 
-  // Convert object to JSON
-  Map<String, dynamic> toJson() {
-    return {
-      'LeaveTypeColor': leaveTypeColor,
-      'AllowsNegativeBalance': allowsNegativeBalance,
-      'AllowsInfiniteBalance': allowsInfiniteBalance,
-      'RequiresDoc': requiresDoc,
-      'LeaveRequestID': leaveRequestID,
-      'LeaveRequestStatusID': leaveRequestStatusID,
-      'ManagerRejectionReason': managerRejectionReason,
-      'EmployeeID': employeeID,
-      'IsCompOff': isCompOff,
-      'NumberOfDays': numberOfDays,
-      'NumberOfHours': numberOfHours,
-      'Description': description,
-      'FromDate': fromDate,
-      'ToDate': toDate,
-      'FromDateFormated': fromDateFormatted,
-      'ToDateFormated': toDateFormatted,
-      'Name': name,
-      'LeaveTypeID': leaveTypeID,
-      'LeaveTypeName': leaveTypeName,
-      'ProfilePicture': profilePicture,
-      'CreatedAt': createdAt,
-      'Approver1ID': approver1ID,
-      'Approver2ID': approver2ID,
-      'ForcedByID': forcedByID,
-      'ForcedByName': forcedByName,
-      'Approver1Name': approver1Name,
-      'Approver2Name': approver2Name,
-      'IsHours': isHours,
-      'CanDelete': canDelete,
-      'CanForce': canForce,
-      'CanEdit': canEdit,
-      'CanApprove': canApprove,
-      'FromHours': fromHours,
-      'ToHours': toHours,
-      'DocumentUrl': documentUrl,
-      'LeaveRequestStatusName': leaveRequestStatusName,
-      'AllowOverridingRules': allowOverridingRules,
-      'AllowManageRequests': allowManageRequests,
-      'IntervalID': intervalID,
-      'Employee': employee,
-      'LeaveRequestStatusHistory': leaveRequestStatusHistory,
-      'IsAutoApproved': isAutoApproved,
-      'IsForDeletedEmployee': isForDeletedEmployee,
-      'IsStillAvailable': isStillAvailable,
-      'RequestedToEdit': requestedToEdit,
-      'RequestedToDelete': requestedToDelete,
-      'OriginalRequestID': originalRequestID,
-      'OriginalRequest': originalRequest,
-    };
-  }
+  Map<String, dynamic> toJson() => _$AcceptedRequestsToJson(this);
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:get_it/get_it.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,6 +15,7 @@ import 'package:training_flutter/data/repository/login/login_repository_impl.dar
 import 'package:training_flutter/data/useCase/leaveRequest/LeaveRequestUseCase.dart';
 import 'package:training_flutter/data/useCase/leaveRequest/LeaveRequestUseCaseImpl.dart';
 import 'package:training_flutter/service/DioService.dart';
+import 'package:training_flutter/service/api_service.dart';
 import 'package:training_flutter/utils/share_preferences_helper.dart';
 
 import 'data/useCase/Login/login_use_case.dart';
@@ -23,19 +25,6 @@ final sl = GetIt.instance; // Service Locator
 
 Future<void> setupLocator() async {
   // Register Dio first
-  sl.registerLazySingleton<Dio>(
-        () => Dio(
-      BaseOptions(
-        baseUrl: 'https://core2.day-off.app/Dayoff-v2/api/',
-        connectTimeout: const Duration(seconds: 10), // ✅ Correct syntax for Dio v5+
-        receiveTimeout: const Duration(seconds: 10),
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-      ),
-    ),
-  );
 
   // ✅ Fix: Make this function async & await shared preferences before registering
   final sharedPreferences = await SharedPreferences.getInstance();
@@ -47,12 +36,54 @@ Future<void> setupLocator() async {
   sl.registerLazySingleton<SharedPreferencesHelper>(
         () => SharedPreferencesHelper(sharedPreferences),
   );
+  sl.registerLazySingleton<Dio>(() {
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: 'https://core2.day-off.app/Dayoff-v2/api/',
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 10),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+      ),
+    );
+
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          final token = sl<SharedPreferencesHelper>().getToken() ?? '';
+          if (token.isNotEmpty) {
+            options.headers['Authorization'] = 'Bearer $token';
+          }
+          return handler.next(options); // continue
+        },
+      ),
+    );
+    dio.interceptors.add(
+      LogInterceptor(
+        request: true,
+        requestHeader: true,
+        requestBody: true,
+        responseHeader: false,
+        responseBody: true,
+        error: true,
+        logPrint: (obj) => debugPrint(obj.toString()), // Use print or debugPrint
+      ),
+    );
+
+
+    return dio;
+  });
+
+
   // Register API Service (DioService) and inject the Dio instance
   sl.registerLazySingleton<DioService>(() => DioService(sl<Dio>()));
+  sl.registerLazySingleton<ApiService>(() => ApiService(sl<Dio>()));
 
   // Register Repository
   sl.registerLazySingleton<LeaveRequestRepository>(
-        () => LeaveRequestRepositoryImpl(sl<DioService>(), sl<SharedPreferencesHelper>()),
+        () => LeaveRequestRepositoryImpl(sl<ApiService>()),
   );
 
   // Register Converter

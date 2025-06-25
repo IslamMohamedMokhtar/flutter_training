@@ -1,16 +1,19 @@
-abstract class BaseResponseModel<T> {
+import 'package:json_annotation/json_annotation.dart';
+
+part 'BaseResponseModel.g.dart';
+
+@JsonSerializable(genericArgumentFactories: true)
+class BaseResponseModel<T> {
+  @JsonKey(name: 'Results')
   final T result;
 
   BaseResponseModel(this.result);
 
   factory BaseResponseModel.fromJson(
-      Map<String, dynamic> json,
-      T Function(Map<String, dynamic>) fromJsonT
-      ) {
-    return _BaseResponseModelImpl<T>(fromJsonT(json['result']));
-  }
-}
+    Map<String, dynamic> json,
+    T Function(Object? json) fromJsonT,
+  ) => _$BaseResponseModelFromJson(json, fromJsonT);
 
-class _BaseResponseModelImpl<T> extends BaseResponseModel<T> {
-  _BaseResponseModelImpl(super.result);
+  Map<String, dynamic> toJson(Object Function(T value) toJsonT) =>
+      _$BaseResponseModelToJson(this, toJsonT);
 }
