@@ -10,8 +10,8 @@ import 'package:training_flutter/widgets/EmployeeRequestCard.dart';
 import 'package:training_flutter/widgets/filterButton.dart';
 import 'package:get_it/get_it.dart';
 import 'package:training_flutter/utils/app_router.dart';
-import '../../widgets/CustomDialog.dart';
 import '../../widgets/GradientButton.dart';
+import '../../widgets/calendar_pop_up.dart';
 
 class CalendarScreen extends StatelessWidget {
   const CalendarScreen({super.key});
@@ -29,15 +29,14 @@ class CalendarScreen extends StatelessWidget {
           (context) =>
       GetIt.instance<CalendarScreenBloc>()
         ..add(
-          CalendarGetRequestEvent(day: getTodayFormatted()),
+          CalendarGetRequestEvent(day: getTodayFormatted(DateTime.now())),
         ), // Initialize the BLoC
       child: _CalendarScreenContent(appLocalizations: appLocalizations),
     );
   }
 }
 
-String getTodayFormatted() {
-  final now = DateTime.now();
+String getTodayFormatted(DateTime now) {
   final formatter = DateFormat('M/d/yyyy');
   return formatter.format(now);
 }
@@ -60,7 +59,9 @@ class _CalendarScreenContent extends StatelessWidget {
               icon: Icons.filter_list,
               width: double.infinity,
               onPressed: () {
-                _showCustomDialog(context);
+                showCalendarPopup(context: context, onDateSelected: (value){
+                  context.read<CalendarScreenBloc>().add(CalendarGetRequestEvent(day: getTodayFormatted(value)));
+                });
               },
             ),
           ),
@@ -116,15 +117,6 @@ class _CalendarScreenContent extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  void _showCustomDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return CustomDialog();
-      },
     );
   }
 
