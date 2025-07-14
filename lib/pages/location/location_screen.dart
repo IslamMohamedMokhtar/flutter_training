@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:location/location.dart';
 import 'package:training_flutter/utils/location_util.dart';
-
+import '../../widgets/GradientButton.dart';
 import '../../widgets/map_widget.dart';
 
 class LocationScreen extends StatefulWidget {
@@ -43,12 +43,12 @@ class _LocationScreenState extends State<LocationScreen> {
       appBar: AppBar(title: const Text('Your Location')),
       body: Column(
         children: [
-          SizedBox(
-            width: double.infinity,
-            child: TextButton.icon(
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            child: GradientButton(
+              text: "get location",
               onPressed: _getLocation,
-              label: const Text("get location"),
-              icon: const Icon(Icons.location_on_outlined),
+              icon: Icons.location_on_outlined,
             ),
           ),
           Expanded(
