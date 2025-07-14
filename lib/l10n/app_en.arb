@@ -4,5 +4,6 @@
   "balanceTitle": "Balance",
   "settingTitle": "Setting",
   "bottomSheetEditTitle": "Edit",
-  "bottomSheetDeleteTitle": "Delete"
+  "bottomSheetDeleteTitle": "Delete",
+  "locationTitle": "Location"
 }

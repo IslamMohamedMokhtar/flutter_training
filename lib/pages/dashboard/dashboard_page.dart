@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:training_flutter/pages/location/location_screen.dart';
 
 import '../../blocs/mainScreen/main_screen_bloc.dart';
 import '../../blocs/mainScreen/main_screen_event.dart';
@@ -22,6 +23,12 @@ class DashboardPage extends StatelessWidget {
         if (appLocalizations == null) {
           return const Center(child: CircularProgressIndicator());
         }
+        final List<NavItem> listOfNavItems = [
+          NavItem(Icons.calendar_month, appLocalizations.calendarTitle),
+          NavItem(Icons.circle, appLocalizations.balanceTitle),
+          NavItem(Icons.location_on_outlined, appLocalizations.locationTitle),
+          NavItem(Icons.settings, appLocalizations.settingTitle),
+        ];
 
         return Scaffold(
           body: _getScreen(state.selectedIndex),
@@ -29,11 +36,7 @@ class DashboardPage extends StatelessWidget {
             selectedIndex: state.selectedIndex,
             onItemTapped: (index) =>
                 context.read<MainScreenBloc>().add(NavBarClickEvent(index)),
-            data: [
-              NavItem(Icons.calendar_month, appLocalizations.calendarTitle),
-              NavItem(Icons.circle, appLocalizations.balanceTitle),
-              NavItem(Icons.settings, appLocalizations.settingTitle),
-            ],
+            data: listOfNavItems
           ),
         );
       },
@@ -43,11 +46,13 @@ class DashboardPage extends StatelessWidget {
   Widget _getScreen(int index) {
     switch (index) {
       case 0:
-        return CalendarScreen();
+        return const CalendarScreen();
       case 1:
-        return BalanceScreen();
+        return const BalanceScreen();
       case 2:
-        return SettingPage();
+        return const LocationScreen();
+      case 3:
+        return const SettingPage();
       default:
         return const Center(child: Text("Other screen"));
     }

@@ -22,4 +22,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bottomSheetDeleteTitle => 'Delete';
+
+  @override
+  String get locationTitle => 'Location';
 }
