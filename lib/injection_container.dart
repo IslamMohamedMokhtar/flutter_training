@@ -14,6 +14,7 @@ import 'package:training_flutter/data/repository/login/login_repository.dart';
 import 'package:training_flutter/data/repository/login/login_repository_impl.dart';
 import 'package:training_flutter/data/useCase/leaveRequest/LeaveRequestUseCase.dart';
 import 'package:training_flutter/data/useCase/leaveRequest/LeaveRequestUseCaseImpl.dart';
+import 'package:training_flutter/database/app_database.dart';
 import 'package:training_flutter/service/DioService.dart';
 import 'package:training_flutter/service/api_service.dart';
 import 'package:training_flutter/utils/share_preferences_helper.dart';
@@ -28,6 +29,14 @@ Future<void> setupLocator() async {
 
   // ✅ Fix: Make this function async & await shared preferences before registering
   final sharedPreferences = await SharedPreferences.getInstance();
+
+  final database = await $FloorAppDatabase
+      .databaseBuilder('app_database.db')
+      .build();
+
+  sl.registerSingleton<AppDatabase>(database);
+
+  sl.registerSingleton(database.leaveRequestDao);
 
   // Register SharedPreferences
   sl.registerLazySingleton<SharedPreferences>(() => sharedPreferences);
@@ -83,7 +92,7 @@ Future<void> setupLocator() async {
 
   // Register Repository
   sl.registerLazySingleton<LeaveRequestRepository>(
-        () => LeaveRequestRepositoryImpl(sl<ApiService>()),
+        () => LeaveRequestRepositoryImpl(sl<ApiService>(), sl<AppDatabase>().leaveRequestDao),
   );
 
   // Register Converter
