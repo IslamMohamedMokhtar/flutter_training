@@ -89,6 +89,7 @@ class _CalendarScreenContent extends StatelessWidget {
                           title: item.title,
                           location: item.location,
                           policyName: item.policyName,
+                          borderColor: item.color,
                           icon:
                           "https://core2.day-off.app/Dayoff-v2/${item
                               .profilePicture}?w=500&h=500",

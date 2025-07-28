@@ -4,24 +4,46 @@ import 'package:training_flutter/model/setting/setting_cell_base_data.dart';
 import 'package:training_flutter/model/setting/setting_cell_data.dart';
 import 'package:training_flutter/model/setting/setting_cell_title_data.dart';
 import 'package:training_flutter/model/setting/setting_cell_type.dart';
+import '../../utils/app_router.dart';
+import '../../utils/share_extension_util.dart';
+import '../../utils/share_preferences_helper.dart';
 import 'settingScreenEvent.dart';
 import 'settingScreenState.dart';
 
 class SettingScreenBloc extends Bloc<SettingScreenEvent, SettingScreenState> {
-  SettingScreenBloc() : super(InitializedSettingScreenState(settingCellBaseData: [])) {
+  final SharedPreferencesHelper _sharedPreferencesHelper;
+  SettingScreenBloc(this._sharedPreferencesHelper) : super(InitializedSettingScreenState(settingCellBaseData: [])) {
+
+    void onWidgetTap(SettingCellType type) {
+      switch(type){
+        case SettingCellType.logOut:
+          _sharedPreferencesHelper.removeToken();
+          AppRouter.router.go(AppRouter.loginPath);
+          break;
+        case SettingCellType.shareApp:
+          ShareExtensionUtil().share("https://play.google.com/store/apps/details?id=com.example.myapp", "Cool app!");
+          break;
+        default:
+          break;
+      }
+    }
     on<InitSettingEvent>((event, emit) {
-      List<SettingCellBaseData> data = [
+      final color1 = Color(0xFF333333);
+      final List<SettingCellBaseData> data = [
         SettingCellTitleData("Company settings"),
-        SettingCellData(false, "leave types", SettingCellType.leaveType, Icons.calendar_month),
-        SettingCellData(false, "Leave policies", SettingCellType.leavePolicy, Icons.shield),
-        SettingCellData(false, "Locations and holidays", SettingCellType.locationAndHolidays, Icons.map),
-        SettingCellData(false, "Work schedule", SettingCellType.workSchedule, Icons.calendar_today_sharp),
-        SettingCellData(false, "Calendar options", SettingCellType.calendarOption, Icons.cabin),
-        SettingCellData(false, "Reset Balance", SettingCellType.resetBalance, Icons.calendar_view_month_sharp),
-        SettingCellData(true, "Teams", SettingCellType.team, Icons.person),
-        SettingCellData(false, "Blockout dates", SettingCellType.blockOutData, Icons.calendar_today_rounded),
+        SettingCellData(isPremium: false, title: "leave types", type: SettingCellType.leaveType, icon: Icons.calendar_month, textColor: color1),
+        SettingCellData(isPremium: false, title: "Leave policies", type: SettingCellType.leavePolicy, icon: Icons.shield, textColor: color1),
+        SettingCellData(isPremium: false, title: "Locations and holidays", type: SettingCellType.locationAndHolidays, icon: Icons.map, textColor: color1),
+        SettingCellData(isPremium: false, title: "Work schedule", type: SettingCellType.workSchedule, icon: Icons.calendar_today_sharp, textColor: color1),
+        SettingCellData(isPremium: false, title: "Calendar options", type: SettingCellType.calendarOption, icon: Icons.cabin, textColor: color1),
+        SettingCellData(isPremium: false, title: "Reset Balance", type: SettingCellType.resetBalance, icon: Icons.calendar_view_month_sharp, textColor: color1),
+        SettingCellData(isPremium: true, title: "Teams", type: SettingCellType.team, icon: Icons.person, textColor: color1),
+        SettingCellData(isPremium: false, title: "Blockout dates", type: SettingCellType.blockOutData, icon: Icons.calendar_today_rounded, textColor: color1),
         SettingCellTitleData("Accounts settings"),
-        SettingCellData(false, "employee profile", SettingCellType.blockOutData, Icons.person_pin_circle),
+        SettingCellData(isPremium: false, title: "employee profile", type: SettingCellType.blockOutData, icon: Icons.person_pin_circle, textColor: color1),
+        SettingCellTitleData("More"),
+        SettingCellData(isPremium: false, title: "Share App", type: SettingCellType.shareApp, icon: Icons.share, textColor: color1, onTap: () => onWidgetTap(SettingCellType.shareApp)),
+        SettingCellData(isPremium: false, title: "Log Out", type: SettingCellType.logOut, icon: Icons.logout, textColor: Color(0xFFD90303), onTap: () => onWidgetTap(SettingCellType.logOut)),
       ];
       emit(InitializedSettingScreenState(settingCellBaseData: data));
     });

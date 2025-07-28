@@ -115,7 +115,7 @@ Future<void> setupLocator() async {
   sl.registerFactory(
         () => CalendarScreenBloc(leaveRequestUseCase: sl<LeaveRequestUseCase>()),
   );
-  sl.registerLazySingleton(() => SettingScreenBloc());
+  sl.registerLazySingleton(() => SettingScreenBloc(sl<SharedPreferencesHelper>()));
 
 
   sl.registerFactory(

@@ -8,4 +8,6 @@ enum SettingCellType{
   team,
   blockOutData,
   employeeProfile,
+  shareApp,
+  logOut,
 }

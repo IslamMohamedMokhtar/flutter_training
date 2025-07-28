@@ -9,6 +9,7 @@ class EmployeeRequestCard extends StatelessWidget {
   final String? location;
   final String? policyName;
   final String? icon;
+  final Color? borderColor;
   final VoidCallback? emailCallback;
   final VoidCallback? phoneCallback;
   final VoidCallback? cellClicked;
@@ -23,6 +24,7 @@ class EmployeeRequestCard extends StatelessWidget {
     this.emailCallback,
     this.phoneCallback,
     this.cellClicked,
+    this.borderColor,
     this.isLoading = false,
   });
 
@@ -47,8 +49,8 @@ class EmployeeRequestCard extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   child: Container(
                     width: 8,
-                    decoration: const BoxDecoration(
-                      color: CupertinoColors.systemBlue,
+                    decoration: BoxDecoration(
+                      color: borderColor?? CupertinoColors.systemBlue,
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(12),
                         bottomLeft: Radius.circular(12),

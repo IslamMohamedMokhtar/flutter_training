@@ -174,17 +174,17 @@ class _SettingItem extends StatelessWidget {
             padding: const EdgeInsets.all(3.0),
             child: Text(
               item.title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w400,
-                color: Color.fromARGB(255, 51, 51, 51),
+                color: item.textColor,
               ),
             ),
           ),
           if (item.isPremium) const BroBadge(),
         ],
       ),
-      onTap: () => print("Tapped on ${item.title}"),
+      onTap: item.onTap,
     );
   }
 }
