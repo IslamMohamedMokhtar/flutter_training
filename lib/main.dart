@@ -4,11 +4,14 @@ import 'package:training_flutter/injection_container.dart';
 import 'package:training_flutter/l10n/app_localizations.dart';
 import 'package:training_flutter/theme.dart';
 import 'package:training_flutter/utils/app_router.dart';
+import 'package:training_flutter/utils/notification_service.dart';
 import 'blocs/mainScreen/main_screen_bloc.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await setupLocator();
+  await NotificationService().init();
+
   runApp(MyApp());
 }
 

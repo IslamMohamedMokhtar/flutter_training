@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:training_flutter/pages/dashboard/dashboard_page.dart';
 import 'package:training_flutter/pages/leave_request/leave_request_screen.dart';
@@ -23,8 +24,9 @@ class AppRouter {
   static const String leaveRequestPath = '/leaveRequest';
 
   static GoRouter get router => _router;
-
+  static final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
   static final GoRouter _router = GoRouter(
+    navigatorKey: rootNavigatorKey,
     redirect: (context, state) {
       final hasToken = _prefs.getToken()?.isNotEmpty == true;
       final location = state.uri.toString();

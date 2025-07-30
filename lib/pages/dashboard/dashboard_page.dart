@@ -7,6 +7,7 @@ import '../../blocs/mainScreen/main_screen_event.dart';
 import '../../blocs/mainScreen/main_screen_state.dart';
 import '../../l10n/app_localizations.dart';
 import '../../model/NavItem.dart';
+import '../../utils/notification_service.dart';
 import '../../widgets/BottomNavBar.dart';
 import '../balance/balance_page.dart';
 import '../calendar/calendar_screen.dart';
@@ -34,9 +35,10 @@ class DashboardPage extends StatelessWidget {
           body: _getScreen(state.selectedIndex),
           bottomNavigationBar: BottomNavBar(
             selectedIndex: state.selectedIndex,
-            onItemTapped: (index) =>
-                context.read<MainScreenBloc>().add(NavBarClickEvent(index)),
-            data: listOfNavItems
+            onItemTapped:
+                (index) =>
+                    context.read<MainScreenBloc>().add(NavBarClickEvent(index)),
+            data: listOfNavItems,
           ),
         );
       },
@@ -46,6 +48,12 @@ class DashboardPage extends StatelessWidget {
   Widget _getScreen(int index) {
     switch (index) {
       case 0:
+        NotificationService().showNotification(
+          id: 0, // A unique integer for each notification
+          title: 'Hello!',
+          body: 'This is a local notification.',
+          payload: "leaveRequest",
+        );
         return const CalendarScreen();
       case 1:
         return const BalanceScreen();
